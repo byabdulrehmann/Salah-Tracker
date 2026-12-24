@@ -5,7 +5,7 @@ const url = process.env.EXPO_PUBLIC_SUPABASE_URL
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY
 if (!url || !key) throw new Error('Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_KEY in mobile/.env.local')
 
-export const SITE = process.env.EXPO_PUBLIC_SITE_URL ?? 'https://salah-tracker-psi.vercel.app'
+export const SITE = process.env.EXPO_PUBLIC_SITE_URL ?? 'https://siraj-salah.vercel.app'
 
 export const db = createClient(url, key, {
   auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },

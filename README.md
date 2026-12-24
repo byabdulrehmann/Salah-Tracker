@@ -3,7 +3,7 @@
 A calm, private website and mobile app for keeping a consistent rhythm of the five daily prayers and
 Tahajjud across the month.
 
-**Live:** https://salah-tracker-psi.vercel.app
+**Live:** https://siraj-salah.vercel.app
 
 ## Features
 
