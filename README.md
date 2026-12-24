@@ -1,7 +1,6 @@
-# Siraj — Salah & Tahajjud Tracker
+# Siraj: Salah Tracker
 
-A calm, private website and mobile app for keeping a consistent rhythm of the five daily prayers and
-Tahajjud across the month.
+A website and mobile app for keeping track of the five daily prayers and Tahajjud.
 
 **Live:** https://siraj-salah.vercel.app
 
@@ -13,9 +12,6 @@ Tahajjud across the month.
 - Tahajjud tracking alongside the daily prayers
 - Streaks, a week grid, a month-by-month history, and weekly insights
 - One account for both: what you log on the phone appears on the website
-- Consistency forecast API: a transparent, rule-based score that estimates the risk of missing
-  Tahajjud from the weekday, the previous night, late-night activity and the 7-day streak,
-  and suggests one small intervention
 - Email sign-up, login, password reset and account deletion with Supabase Auth
 
 ## Tech stack
@@ -43,13 +39,12 @@ Tahajjud across the month.
 ## Project structure
 
 ```
-app/                 pages, auth routes and API routes (forecast, monthly archive cron)
+app/                 pages, auth routes and API routes (monthly archive cron)
 components/          UI components
 lib/salah.ts         dates, prayer times and statistics, shared by both apps
 lib/use-records.ts   loading and saving, shared by both apps
 lib/supabase/        browser, server and middleware Supabase clients
 mobile/              Expo app
-lib/ml/              consistency forecast
 supabase/            database schema, RLS policies and functions
 ```
 

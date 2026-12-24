@@ -1,19 +1,18 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CalendarDays, Home, Moon, Settings, TrendingUp } from 'lucide-react'
-import { DEFAULT_PREFS, dayKey, formatDay, parsePrefs, PREFS_KEY, type Prefs } from '@/lib/salah'
+import { Home, Moon, Settings, TrendingUp } from 'lucide-react'
+import { DEFAULT_PREFS, dayKey, formatDay, greeting, parsePrefs, PREFS_KEY, type Prefs } from '@/lib/salah'
 import { createClient } from '@/lib/supabase/client'
 import { useNow, useRecords } from '@/lib/use-records'
 import HistoryView from './history-view'
-import InsightsView from './insights-view'
+import InsightsView, { PrayerTable } from './insights-view'
 import SettingsView from './settings-view'
 import TodayView from './today-view'
 
 const TABS = [
-  { key: 'today', label: 'Today', Icon: Home },
-  { key: 'history', label: 'History', Icon: CalendarDays },
-  { key: 'insights', label: 'Insights', Icon: TrendingUp },
+  { key: 'home', label: 'Home', Icon: Home },
+  { key: 'progress', label: 'Progress', Icon: TrendingUp },
   { key: 'settings', label: 'Settings', Icon: Settings },
 ] as const
 
@@ -21,7 +20,7 @@ export default function DashboardView({ userId, email, displayName }: { userId: 
   // The browser's timezone and saved settings are unknown on the server, so nothing dated renders until mount.
   const [mounted, setMounted] = useState(false)
   const [db] = useState(createClient)
-  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('today')
+  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('home')
   const [day, setDay] = useState<string | null>(null)
   const [name, setName] = useState(displayName)
   const [prefs, setPrefs] = useState<Prefs>(DEFAULT_PREFS)
@@ -48,43 +47,39 @@ export default function DashboardView({ userId, email, displayName }: { userId: 
   }
   const openDay = (next: string) => {
     setDay(next === today ? null : next)
-    setTab('today')
+    setTab('home')
   }
-  const tabButton = (className: string, activeClass: string, withIcon: boolean) =>
+  const tabButtons = (className: string) =>
     TABS.map(({ key, label, Icon }) => (
-      <button key={key} onClick={() => setTab(key)} aria-current={tab === key ? 'page' : undefined} className={`${className} ${tab === key ? activeClass : ''}`}>
-        {withIcon && <Icon size={17} />}<span>{label}</span>
+      <button key={key} onClick={() => { setTab(key); scrollTo(0, 0) }} aria-current={tab === key ? 'page' : undefined} className={className}>
+        {className === 'bottom-tab' && <Icon size={21} />}{label}
       </button>
     ))
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="islamic-grid pointer-events-none fixed inset-0 opacity-40" />
-      <div className="relative mx-auto flex min-h-screen max-w-[1400px]">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/8 bg-sidebar/60 px-5 py-7 lg:flex">
-          <div className="mb-12 flex items-center gap-3 px-2"><span className="brand-mark"><Moon size={18} /></span><span className="font-mono text-sm tracking-[0.18em]">SIRAJ</span></div>
-          <nav className="flex flex-col gap-2" aria-label="Main">{tabButton('nav-item', 'nav-item-active', true)}</nav>
-          <p className="mt-auto px-2 text-xs leading-5 text-muted-foreground">Small, consistent deeds are beloved.</p>
-        </aside>
+    <div className="min-h-screen bg-background pb-24 text-foreground sm:pb-12">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <div className="flex items-center gap-3"><span className="brand-mark"><Moon size={18} /></span><span className="font-serif text-xl">Siraj</span></div>
+        <nav className="hidden gap-1 sm:flex" aria-label="Main">{tabButtons('nav-item')}</nav>
+      </header>
 
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-7 lg:px-10 lg:py-8">
-          <header className="mb-6">
-            <p className="eyebrow min-h-4">{mounted && formatDay(today)}</p>
-            <h1 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">Peace be upon you{name && `, ${name}`}.</h1>
-          </header>
-          <nav className="mb-6 flex gap-1 border-b border-white/8 pb-3 lg:hidden" aria-label="Main">{tabButton('mobile-tab', 'mobile-tab-active', false)}</nav>
+      <main className="mx-auto max-w-6xl px-5 pt-3 sm:px-8 sm:pt-8">
+        <div className="mb-7">
+          <h1 className="font-serif text-3xl leading-tight sm:text-5xl">{tab === 'home' ? greeting(name) : TABS.find(({ key }) => key === tab)!.label}</h1>
+          <p className="mt-2 min-h-6 text-muted-foreground">{mounted && formatDay(today)}</p>
+        </div>
 
-          {error && <div role="alert" className="notice-error mb-6 flex items-center justify-between gap-4"><span>{error}</span><button onClick={reload} className="shrink-0 underline underline-offset-4">Reload</button></div>}
+        {error && <div role="alert" className="notice-error mb-6 flex items-center justify-between gap-4"><span>{error}</span><button onClick={reload} className="shrink-0 underline underline-offset-4">Reload</button></div>}
 
-          {mounted && tab === 'settings' && <SettingsView db={db} email={email} name={name} onName={setName} prefs={prefs} onPrefs={savePrefs} />}
-          {mounted && tab !== 'settings' && !records && !error && <p role="status" className="py-20 text-center text-sm text-muted-foreground">Loading your record…</p>}
-          {mounted && records && <>
-            {tab === 'today' && <TodayView records={records} api={api} prefs={prefs} now={now} day={day ?? today} onDay={openDay} onSettings={() => setTab('settings')} />}
-            {tab === 'history' && <HistoryView records={records} today={today} onDay={openDay} />}
-            {tab === 'insights' && <InsightsView records={records} today={today} />}
-          </>}
-        </main>
-      </div>
+        {mounted && tab === 'settings' && <SettingsView db={db} email={email} name={name} onName={setName} prefs={prefs} onPrefs={savePrefs} />}
+        {mounted && tab !== 'settings' && !records && !error && <p role="status" className="py-20 text-center text-sm text-muted-foreground">Loading your prayers…</p>}
+        {mounted && records && <>
+          {tab === 'home' && <TodayView key={day ?? today} records={records} api={api} prefs={prefs} onPrefs={savePrefs} now={now} day={day ?? today} onDay={openDay} onSettings={() => setTab('settings')} />}
+          {tab === 'progress' && <div className="grid gap-5 lg:grid-cols-2"><div className="flex min-w-0 flex-col gap-5"><HistoryView records={records} today={today} onDay={openDay} /><PrayerTable records={records} today={today} /></div><InsightsView records={records} today={today} /></div>}
+        </>}
+      </main>
+
+      <nav className="fixed inset-x-0 bottom-0 flex border-t border-white/8 bg-sidebar pb-[env(safe-area-inset-bottom)] sm:hidden" aria-label="Main">{tabButtons('bottom-tab')}</nav>
     </div>
   )
 }

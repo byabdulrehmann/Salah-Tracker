@@ -7,7 +7,7 @@ import { StatusBar } from 'expo-status-bar'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, AppState, BackHandler, Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { DEFAULT_PREFS, dayKey, formatDay, parsePrefs, PREFS_KEY, type Prefs } from '../lib/salah'
+import { DEFAULT_PREFS, dayKey, formatDay, greeting, parsePrefs, PREFS_KEY, type Prefs } from '../lib/salah'
 import { useNow, useRecords } from '../lib/use-records'
 import Auth from './src/auth'
 import { db } from './src/db'
@@ -19,9 +19,8 @@ import Today from './src/today'
 import { Button, Card, colors, Muted, Text, Title } from './src/ui'
 
 const TABS = [
-  { key: 'today', label: 'Today', icon: 'home' },
-  { key: 'history', label: 'History', icon: 'calendar' },
-  { key: 'insights', label: 'Insights', icon: 'trending-up' },
+  { key: 'home', label: 'Home', icon: 'home' },
+  { key: 'progress', label: 'Progress', icon: 'trending-up' },
   { key: 'settings', label: 'Settings', icon: 'settings' },
 ] as const
 
@@ -49,14 +48,13 @@ function Splash() {
     <View style={styles.splash}>
       <View style={styles.mark}><Feather name="moon" size={44} color={colors.mint} /></View>
       <Text style={styles.word}>SIRAJ</Text>
-      <Muted>Your journey continues.</Muted>
     </View>
   )
 }
 
 function Main({ session }: { session: Session }) {
   const insets = useSafeAreaInsets()
-  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('today')
+  const [tab, setTab] = useState<(typeof TABS)[number]['key']>('home')
   const [day, setDay] = useState<string | null>(null)
   const [prefs, setPrefs] = useState<Prefs | null>(null)
   const now = useNow()
@@ -78,10 +76,10 @@ function Main({ session }: { session: Session }) {
     return () => app.remove()
   }, [prefs, reload])
 
-  // Android's back button returns to Today before it leaves the app.
+  // Android's back button returns to Home before it leaves the app.
   useEffect(() => {
-    if (tab === 'today') return
-    const back = BackHandler.addEventListener('hardwareBackPress', () => { setTab('today'); return true })
+    if (tab === 'home') return
+    const back = BackHandler.addEventListener('hardwareBackPress', () => { setTab('home'); return true })
     return () => back.remove()
   }, [tab])
 
@@ -91,23 +89,22 @@ function Main({ session }: { session: Session }) {
   }
   const openDay = (next: string) => {
     setDay(next === today ? null : next)
-    setTab('today')
+    setTab('home')
   }
 
   return (
     <View style={styles.app}>
       <ScrollView key={tab} keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.page, { paddingTop: insets.top + 20 }]}>
         <View>
+          <Title style={styles.greeting}>{tab === 'home' ? greeting(name) : TABS.find(({ key }) => key === tab)!.label}</Title>
           <Muted>{formatDay(today)}</Muted>
-          <Title style={styles.greeting}>{tab === 'today' ? `Peace be upon you${name && `, ${name}`}.` : TABS.find(({ key }) => key === tab)!.label}</Title>
         </View>
         {error ? <Card><Text accessibilityLiveRegion="assertive" style={styles.error}>{error}</Text><Button plain label="Reload" onPress={reload} /></Card> : null}
         {tab === 'settings'
           ? prefs ? <Settings email={session.user.email ?? ''} name={name} prefs={prefs} onPrefs={savePrefs} /> : null
           : records && prefs ? (
-            tab === 'today' ? <Today records={records} api={api} prefs={prefs} now={now} day={day ?? today} onDay={openDay} onSettings={() => setTab('settings')} />
-              : tab === 'history' ? <History records={records} today={today} onDay={openDay} />
-                : <Insights records={records} today={today} />
+            tab === 'home' ? <Today key={day ?? today} records={records} api={api} prefs={prefs} onPrefs={savePrefs} now={now} day={day ?? today} onDay={openDay} onSettings={() => setTab('settings')} />
+              : <><History records={records} today={today} onDay={openDay} /><Insights records={records} today={today} /></>
           ) : error ? null : <ActivityIndicator color={colors.mint} style={styles.loading} />}
       </ScrollView>
       <View accessibilityRole="tablist" style={[styles.tabs, { paddingBottom: insets.bottom + 6 }]}>
@@ -128,10 +125,10 @@ const styles = StyleSheet.create({
   mark: { width: 104, height: 104, borderRadius: 52, backgroundColor: colors.cell, alignItems: 'center', justifyContent: 'center' },
   word: { fontSize: 28, letterSpacing: 8 },
   page: { gap: 14, paddingHorizontal: 16, paddingBottom: 28, width: '100%', maxWidth: 640, alignSelf: 'center' },
-  greeting: { fontSize: 28, marginTop: 4 },
+  greeting: { fontSize: 30, lineHeight: 38, marginBottom: 4 },
   error: { color: colors.red },
   loading: { marginTop: 80 },
   tabs: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.deep, paddingTop: 6 },
   tab: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', gap: 3 },
-  tabText: { fontSize: 11 },
+  tabText: { fontSize: 12 },
 })

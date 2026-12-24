@@ -1,7 +1,7 @@
 // Run with: pnpm test
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addDays, addMonths, DEFAULT_PREFS, monthGrid, monthStats, parsePrefs, prayerBreakdown, prayerTimes, streak, tahajjudStreak, upcomingPrayers, weeklyStats, weekOf, type Records } from './salah.ts'
+import { addDays, addMonths, DEFAULT_PREFS, monthGrid, monthStats, parsePrefs, prayerBreakdown, prayerTimes, streak, timeUntil, upcomingPrayers, weeklyStats, weekOf, type Records } from './salah.ts'
 
 const full = { fajr: 'on_time', dhuhr: 'late', asr: 'on_time', maghrib: 'on_time', isha: 'on_time' } as const
 const today = '2026-03-02'
@@ -23,7 +23,6 @@ test('streak counts late, ignores an unfinished today, stops at a miss', () => {
   }
   assert.equal(streak(records, today), 3)
   assert.equal(streak({ ...records, prayers: { ...records.prayers, [today]: full } }, today), 4)
-  assert.equal(tahajjudStreak(records, today), 2)
 })
 
 test('statistics start at the first entry and never count the future', () => {
@@ -55,4 +54,10 @@ test('stored preferences are validated', () => {
   assert.deepEqual(parsePrefs('not json'), DEFAULT_PREFS)
   assert.deepEqual(parsePrefs('{"lat":999,"lng":1,"method":"toString"}'), DEFAULT_PREFS)
   assert.equal(parsePrefs('{"lat":31.5,"lng":74.3}').lat, 31.5)
+})
+
+test('time until the next prayer reads naturally', () => {
+  const now = new Date('2026-12-25T12:00:00')
+  const after = (minutes: number) => timeUntil(new Date(now.getTime() + minutes * 60_000), now)
+  assert.deepEqual([after(0.2), after(59), after(60), after(80)], ['1 min', '59 min', '1 h', '1 h 20 min'])
 })

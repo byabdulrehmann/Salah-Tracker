@@ -8,7 +8,7 @@ export default function HistoryView({ records, today, onDay }: { records: Record
   const stats = monthStats(records, month, today)
 
   return (
-    <section className="glass-panel mx-auto max-w-2xl">
+    <section className="panel">
       <div className="mb-5 flex items-center justify-between">
         <h2 className="font-serif text-2xl">{formatMonth(month)}</h2>
         <div className="flex gap-2">
@@ -16,7 +16,7 @@ export default function HistoryView({ records, today, onDay }: { records: Record
           <button onClick={() => setMonth(addMonths(month, 1))} disabled={month >= thisMonth} className="icon-button" aria-label="Next month"><ChevronRight size={17} /></button>
         </div>
       </div>
-      <p className="mb-5 text-sm text-muted-foreground">{stats ? `${stats.percent}% of prayers offered, ${stats.nights} ${stats.nights === 1 ? 'night' : 'nights'} of Tahajjud` : 'Nothing logged this month.'}</p>
+      <p className="mb-5 text-sm text-muted-foreground">{stats ? `${stats.percent}% prayed, ${stats.nights} ${stats.nights === 1 ? 'night' : 'nights'} of Tahajjud` : 'Nothing logged this month.'}</p>
       <div className="grid grid-cols-7 gap-1.5">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((name) => <span key={name} className="pb-1 text-center text-xs text-muted-foreground">{name}</span>)}
         {monthGrid(month).map((day, i) => {
@@ -33,7 +33,7 @@ export default function HistoryView({ records, today, onDay }: { records: Record
           )
         })}
       </div>
-      <p className="mt-5 text-xs text-muted-foreground">Choose a day to view or correct it. A moon marks a night of Tahajjud.</p>
+      <p className="mt-5 text-xs text-muted-foreground">Tap a day to see or change it. The moon marks Tahajjud.</p>
     </section>
   )
 }

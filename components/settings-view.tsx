@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { locate } from '@/lib/locate'
 import { METHODS, validCoords, type Prefs } from '@/lib/salah'
 
 type Props = { db: SupabaseClient; email: string; name: string; onName: (name: string) => void; prefs: Prefs; onPrefs: (prefs: Prefs) => void }
@@ -11,13 +12,14 @@ export default function SettingsView({ db, email, name, onName, prefs, onPrefs }
   const [accountMessage, setAccountMessage] = useState('')
   const [confirming, setConfirming] = useState(false)
 
-  function locate() {
-    if (!navigator.geolocation) return setMessage('This browser cannot find your location. Enter it below.')
+  async function findLocation() {
     setMessage('Finding your location…')
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => { onPrefs({ ...prefs, lat: +coords.latitude.toFixed(2), lng: +coords.longitude.toFixed(2) }); setMessage('Location saved.') },
-      () => setMessage('Your location is not available. Allow it in the browser, or enter it below.'),
-    )
+    try {
+      onPrefs({ ...prefs, ...(await locate()) })
+      setMessage('Location saved.')
+    } catch {
+      setMessage('We could not get your location. Allow it in your browser, or enter it yourself below.')
+    }
   }
 
   function saveCoords(event: FormEvent<HTMLFormElement>) {
@@ -51,19 +53,14 @@ export default function SettingsView({ db, email, name, onName, prefs, onPrefs }
   }
 
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-2">
-      <section className="glass-panel flex flex-col gap-5">
+    <div className="grid items-start gap-5 lg:grid-cols-2">
+      <section className="panel flex flex-col gap-5">
         <h2 className="font-serif text-2xl">Prayer times</h2>
         <div>
-          <button onClick={locate} className="primary-button">Use my location</button>
-          <p className="mt-3 text-xs leading-5 text-muted-foreground">Your location stays in this browser. Times are calculated here and are never sent anywhere.</p>
+          <button onClick={findLocation} className="primary-button">{prefs.lat === null ? 'Use my location' : 'Update my location'}</button>
+          <p className="mt-3 text-sm text-muted-foreground">Your location stays on this device.</p>
         </div>
-        <form key={`${prefs.lat},${prefs.lng}`} onSubmit={saveCoords} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3">
-          <label className="field">Latitude<input name="lat" required type="number" step="any" min={-90} max={90} defaultValue={prefs.lat ?? ''} className="auth-input" /></label>
-          <label className="field">Longitude<input name="lng" required type="number" step="any" min={-180} max={180} defaultValue={prefs.lng ?? ''} className="auth-input" /></label>
-          <button className="quiet-button">Save</button>
-        </form>
-        <p role="status" className="min-h-5 text-sm text-primary">{message}</p>
+        <p role="status" className="text-sm text-primary empty:hidden">{message}</p>
         <label className="field">Calculation method
           <select value={prefs.method} onChange={(e) => onPrefs({ ...prefs, method: e.target.value as Prefs['method'] })} className="auth-input">
             {Object.entries(METHODS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
@@ -75,17 +72,24 @@ export default function SettingsView({ db, email, name, onName, prefs, onPrefs }
             <option value="hanafi">Hanafi (later)</option>
           </select>
         </label>
-        <p className="text-xs leading-5 text-muted-foreground">Prayer reminders are in the mobile app.</p>
+        <details className="text-sm">
+          <summary className="cursor-pointer text-muted-foreground hover:text-foreground">Enter location yourself</summary>
+          <form key={`${prefs.lat},${prefs.lng}`} onSubmit={saveCoords} className="mt-4 grid grid-cols-[1fr_1fr_auto] items-end gap-3">
+            <label className="field">Latitude<input name="lat" required type="number" step="any" min={-90} max={90} defaultValue={prefs.lat ?? ''} className="auth-input" /></label>
+            <label className="field">Longitude<input name="lng" required type="number" step="any" min={-180} max={180} defaultValue={prefs.lng ?? ''} className="auth-input" /></label>
+            <button className="quiet-button">Save</button>
+          </form>
+        </details>
       </section>
 
-      <section className="glass-panel flex flex-col gap-5">
+      <section className="panel flex flex-col gap-5">
         <h2 className="font-serif text-2xl">Account</h2>
         <p className="text-sm text-muted-foreground">Signed in as {email}</p>
         <form onSubmit={saveName} className="grid grid-cols-[1fr_auto] items-end gap-3">
           <label className="field">Name<input name="name" required maxLength={60} defaultValue={name} className="auth-input" /></label>
           <button className="quiet-button">Save</button>
         </form>
-        <p role="status" className="min-h-5 text-sm text-primary">{accountMessage}</p>
+        <p role="status" className="text-sm text-primary empty:hidden">{accountMessage}</p>
         <button onClick={signOut} className="quiet-button self-start">Sign out</button>
         <div className="border-t border-white/8 pt-5">
           {confirming

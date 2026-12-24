@@ -16,7 +16,7 @@ export default function History({ records, today, onDay }: { records: Records; t
         <IconButton label="Previous month" onPress={() => setMonth(addMonths(month, -1))}><Feather name="chevron-left" size={20} color={colors.text} /></IconButton>
         <IconButton label="Next month" disabled={month >= thisMonth} onPress={() => setMonth(addMonths(month, 1))}><Feather name="chevron-right" size={20} color={colors.text} /></IconButton>
       </View>
-      <Muted>{stats ? `${stats.percent}% of prayers offered, ${stats.nights} ${stats.nights === 1 ? 'night' : 'nights'} of Tahajjud` : 'Nothing logged this month.'}</Muted>
+      <Muted>{stats ? `${stats.percent}% prayed, ${stats.nights} ${stats.nights === 1 ? 'night' : 'nights'} of Tahajjud` : 'Nothing logged this month.'}</Muted>
       <View style={styles.grid}>
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((name, i) => <Muted key={i} style={styles.weekday}>{name}</Muted>)}
         {monthGrid(month).map((day, i) => {
@@ -34,7 +34,7 @@ export default function History({ records, today, onDay }: { records: Records; t
           )
         })}
       </View>
-      <Muted>Tap a day to view or correct it. A moon marks a night of Tahajjud.</Muted>
+      <Muted>Tap a day to see or change it. The moon marks Tahajjud.</Muted>
     </Card>
   )
 }

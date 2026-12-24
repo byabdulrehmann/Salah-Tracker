@@ -45,13 +45,13 @@ export default function Auth() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.page, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 }]}>
         <View style={styles.brand}>
           <View style={styles.mark}><Feather name="moon" size={18} color={colors.mint} /></View>
-          <Text style={styles.word}>SIRAJ</Text>
+          <Title>Siraj</Title>
         </View>
         <View>
-          <Title style={styles.heading}>{creating ? 'Create your Siraj account' : 'Sign in to Siraj'}</Title>
-          <Muted style={styles.sub}>{creating ? 'Your personal prayer record will be private to you.' : 'Continue your daily salah and Tahajjud record.'}</Muted>
+          <Title style={styles.heading}>{creating ? 'Create your account' : 'Assalam O Alaikum'}</Title>
+          <Muted style={styles.sub}>{creating ? 'Only you can see your prayers.' : 'Sign in to keep track of your prayers.'}</Muted>
         </View>
-        {creating ? <Field label="Name" value={name} onChangeText={setName} autoComplete="name" maxLength={60} /> : null}
+        {creating ? <Field label="Your name" value={name} onChangeText={setName} autoComplete="name" maxLength={60} /> : null}
         <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" />
         <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoComplete={creating ? 'new-password' : 'current-password'} onSubmitEditing={submit} />
         {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
@@ -68,7 +68,6 @@ const styles = StyleSheet.create({
   page: { flexGrow: 1, justifyContent: 'center', gap: 18, paddingHorizontal: 24, width: '100%', maxWidth: 480, alignSelf: 'center' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20 },
   mark: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.cell, alignItems: 'center', justifyContent: 'center' },
-  word: { letterSpacing: 4 },
   heading: { fontSize: 32 },
   sub: { marginTop: 8 },
   message: { color: colors.mint, lineHeight: 21 },

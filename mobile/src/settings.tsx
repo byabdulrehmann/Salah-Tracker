@@ -1,8 +1,8 @@
-import * as Location from 'expo-location'
 import { useState } from 'react'
 import { StyleSheet, Switch, View } from 'react-native'
 import { METHODS, validCoords, type Prefs } from '../../lib/salah'
 import { db } from './db'
+import { locate } from './locate'
 import { allowReminders } from './reminders'
 import { Button, Card, colors, Field, Muted, Option, Text, Title } from './ui'
 
@@ -15,6 +15,8 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
   const [newName, setNewName] = useState(name)
   const [message, setMessage] = useState('')
   const [accountMessage, setAccountMessage] = useState('')
+  const [manual, setManual] = useState(false)
+  const [methodsOpen, setMethodsOpen] = useState(false)
   const [confirming, setConfirming] = useState(false)
 
   function saveCoords(nextLat: number, nextLng: number) {
@@ -25,15 +27,13 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
     setMessage('Location saved.')
   }
 
-  async function locate() {
+  async function findLocation() {
     setMessage('Finding your location…')
     try {
-      const { granted } = await Location.requestForegroundPermissionsAsync()
-      if (!granted) return setMessage('Location is turned off for Siraj. Allow it in your phone settings, or enter it below.')
-      const { coords } = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low })
-      saveCoords(+coords.latitude.toFixed(2), +coords.longitude.toFixed(2))
+      const place = await locate()
+      saveCoords(place.lat, place.lng)
     } catch {
-      setMessage('Your location is not available right now. Enter it below.')
+      setMessage('We could not get your location. Allow it for this app in your phone settings, or enter it yourself.')
     }
   }
 
@@ -72,13 +72,17 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
 
       <Card>
         <Title>Location</Title>
-        <Muted>Used only on this phone, to calculate your prayer times.</Muted>
-        <Button label="Use my location" onPress={locate} />
-        <View style={styles.between}>
-          <View style={styles.fill}><Field label="Latitude" value={lat} onChangeText={setLat} keyboardType="numbers-and-punctuation" /></View>
-          <View style={styles.fill}><Field label="Longitude" value={lng} onChangeText={setLng} keyboardType="numbers-and-punctuation" /></View>
-        </View>
-        <Button plain label="Save location" onPress={() => saveCoords(parseFloat(lat), parseFloat(lng))} />
+        <Muted>{located ? 'Location is set.' : 'Needed for your prayer times.'} It stays on this phone.</Muted>
+        <Button label={located ? 'Update my location' : 'Use my location'} onPress={findLocation} />
+        {manual ? (
+          <>
+            <View style={styles.between}>
+              <View style={styles.fill}><Field label="Latitude" value={lat} onChangeText={setLat} keyboardType="numbers-and-punctuation" /></View>
+              <View style={styles.fill}><Field label="Longitude" value={lng} onChangeText={setLng} keyboardType="numbers-and-punctuation" /></View>
+            </View>
+            <Button plain label="Save location" onPress={() => saveCoords(parseFloat(lat), parseFloat(lng))} />
+          </>
+        ) : <Text accessibilityRole="button" onPress={() => setManual(true)} style={styles.link}>Enter location yourself</Text>}
         {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
       </Card>
 
@@ -90,7 +94,9 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
 
       <Card>
         <Title>Calculation method</Title>
-        {(Object.keys(METHODS) as Prefs['method'][]).map((method) => <Option key={method} label={METHODS[method]} selected={prefs.method === method} onPress={() => onPrefs({ ...prefs, method })} />)}
+        <Muted>Choose the one your mosque follows.</Muted>
+        {(methodsOpen ? Object.keys(METHODS) as Prefs['method'][] : [prefs.method]).map((method) => <Option key={method} label={METHODS[method]} selected={prefs.method === method} onPress={() => { onPrefs({ ...prefs, method }); setMethodsOpen(false) }} />)}
+        {methodsOpen ? null : <Text accessibilityRole="button" onPress={() => setMethodsOpen(true)} style={styles.link}>Change</Text>}
       </Card>
 
       <Card>
@@ -115,6 +121,7 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
 const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   fill: { flex: 1 },
+  link: { color: colors.mint, paddingVertical: 10 },
   message: { color: colors.mint, lineHeight: 21 },
   confirm: { gap: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 16 },
   danger: { color: colors.red, lineHeight: 21 },

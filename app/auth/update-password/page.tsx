@@ -20,7 +20,7 @@ export default function UpdatePasswordPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-5 py-8 text-foreground">
-      <section className="glass-panel w-full max-w-lg p-7 sm:p-12">
+      <section className="panel w-full max-w-lg p-7 sm:p-12">
         <h1 className="font-serif text-4xl">Choose a new password</h1>
         <form onSubmit={submit} className="mt-9 flex flex-col gap-5">
           <label className="field">New password<input name="password" required minLength={6} type="password" autoComplete="new-password" className="auth-input" /></label>

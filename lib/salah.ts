@@ -113,6 +113,12 @@ export const formatDay = (day: string) => dayFormat.format(toDate(day))
 export const formatShort = (day: string) => shortFormat.format(toDate(day))
 export const formatMonth = (month: string) => monthFormat.format(toDate(`${month}-01`))
 export const formatTime = (time: Date) => timeFormat.format(time)
+export const greeting = (name: string) => `Assalam O Alaikum${name && `, ${name}`}`
+
+export function timeUntil(time: Date, now: Date) {
+  const minutes = Math.max(1, Math.ceil((time.getTime() - now.getTime()) / 60_000))
+  return [minutes >= 60 && `${Math.floor(minutes / 60)} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(' ')
+}
 
 // --- prayer times ---
 
@@ -156,16 +162,6 @@ export function streak(records: Records, today: string) {
   let day = offeredCount(records, today) === 5 ? today : addDays(today, -1)
   let count = 0
   while (offeredCount(records, day) === 5) {
-    count++
-    day = addDays(day, -1)
-  }
-  return count
-}
-
-export function tahajjudStreak(records: Records, today: string) {
-  let day = records.tahajjud[today] ? today : addDays(today, -1)
-  let count = 0
-  while (records.tahajjud[day]) {
     count++
     day = addDays(day, -1)
   }

@@ -5,21 +5,20 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-gold: #e3b568; --color-cell: #1b4237; --color-sidebar: var(--sidebar); --color-sidebar-foreground: var(--sidebar-foreground); --radius-lg: var(--radius);
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-cell: #1b4237; --color-sidebar: var(--sidebar); --color-sidebar-foreground: var(--sidebar-foreground); --radius-lg: var(--radius);
 }
 
 :root { color-scheme: dark; --background: #10141c; --foreground: #edf8f1; --card: #141b24; --card-foreground: #edf8f1; --popover: #141b24; --popover-foreground: #edf8f1; --primary: #5ce0a0; --primary-foreground: #07120e; --secondary: #18232c; --secondary-foreground: #d7e7df; --muted: #17212b; --muted-foreground: #8b9b9a; --accent: #d97706; --accent-foreground: #fff7ed; --border: rgb(255 255 255 / 9%); --input: rgb(255 255 255 / 12%); --ring: #5ce0a0; --sidebar: #0e2022; --sidebar-foreground: #edf8f1; --radius: 0.9rem; }
 
 @layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; font-family: var(--font-sans), sans-serif; } button { cursor: pointer; } }
 
-.islamic-grid { background-image: linear-gradient(30deg, rgb(16 185 129 / 0.035) 12%, transparent 12.5%, transparent 87%, rgb(16 185 129 / 0.035) 87.5%, rgb(16 185 129 / 0.035)), linear-gradient(150deg, rgb(16 185 129 / 0.035) 12%, transparent 12.5%, transparent 87%, rgb(16 185 129 / 0.035) 87.5%, rgb(16 185 129 / 0.035)); background-size: 74px 128px; }
-.glass-panel { @apply rounded-2xl border border-white/8 bg-card/70 p-5 sm:p-6; box-shadow: 0 18px 50px rgb(0 0 0 / .13); }
+.panel { @apply rounded-2xl border border-white/8 bg-card p-5 sm:p-7; }
+.panel-deep { @apply rounded-2xl border border-primary/15 bg-sidebar p-6 sm:p-8; }
 .brand-mark { @apply grid size-8 place-items-center rounded-full bg-primary/15 text-primary; }
-.eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground; }
-.nav-item { @apply flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-muted-foreground transition hover:bg-white/5 hover:text-foreground; }
-.nav-item-active { @apply bg-primary/10 text-primary; }
-.mobile-tab { @apply flex-1 rounded-lg py-2.5 text-center text-sm text-muted-foreground; }
-.mobile-tab-active { @apply bg-primary/10 text-primary; }
+.nav-item { @apply rounded-full px-4 py-2 text-sm text-muted-foreground transition hover:text-foreground; }
+.nav-item[aria-current] { @apply bg-primary/12 text-primary; }
+.bottom-tab { @apply flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-xs text-muted-foreground; }
+.bottom-tab[aria-current] { @apply text-primary; }
 .icon-button { @apply grid size-10 place-items-center rounded-lg border border-white/10 text-muted-foreground transition hover:text-primary disabled:opacity-30; }
 .quiet-button { @apply h-11 rounded-xl border border-white/15 px-4 text-sm transition hover:border-primary/50 hover:text-primary; }
 .primary-button { @apply flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60; }
@@ -27,9 +26,13 @@
 .auth-input { @apply h-11 w-full rounded-xl border border-white/15 bg-background px-4 text-base text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none sm:text-sm; }
 .auth-input:-webkit-autofill { -webkit-text-fill-color: var(--foreground); box-shadow: inset 0 0 0 99px var(--background); }
 .notice-error { @apply rounded-xl border border-red-300/25 bg-red-400/10 px-4 py-3 text-sm text-red-200; }
-.stat-number { @apply font-mono text-lg; }
+.stat-number { @apply text-2xl font-medium tabular-nums; }
 .stat-label { @apply mt-1 text-xs text-muted-foreground; }
-.choice { @apply h-10 flex-1 rounded-lg border border-white/12 px-3 text-xs text-muted-foreground transition hover:border-primary/50 hover:text-foreground sm:flex-none; }
+.mark-button { @apply h-11 min-w-28 rounded-xl border border-primary/50 px-4 text-sm font-medium text-primary transition hover:bg-primary hover:text-primary-foreground; }
+.status-on_time { @apply border-primary bg-primary text-primary-foreground; }
+.status-late { @apply border-[#2f9468] bg-[#2f9468]/30 text-foreground; }
+.status-missed { @apply border-red-300/50 bg-red-400/10 text-red-200 hover:bg-red-400/20 hover:text-red-100; }
+.choice { @apply h-11 flex-1 rounded-xl border border-white/12 px-3 text-sm text-muted-foreground transition hover:border-primary/50 hover:text-foreground; }
 .choice-on_time[aria-pressed='true'] { @apply border-primary bg-primary text-primary-foreground; }
 .choice-late[aria-pressed='true'] { @apply border-[#2f9468] bg-[#2f9468]/30 text-foreground; }
 .choice-missed[aria-pressed='true'] { @apply border-red-300/50 bg-red-400/10 text-red-200; }
@@ -48,4 +51,4 @@ button.cell:not(:disabled):hover { @apply brightness-125; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
-.font-serif { font-family: var(--font-serif), Georgia, serif; } .font-mono { font-family: var(--font-mono), monospace; }
+.font-serif { font-family: var(--font-serif), Georgia, serif; }

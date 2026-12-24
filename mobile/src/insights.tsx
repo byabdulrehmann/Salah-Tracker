@@ -42,16 +42,16 @@ function Chart({ points, max, area }: { points: Point[]; max: number; area?: boo
 
 export default function Insights({ records, today }: { records: Records; today: string }) {
   const weeks = weeklyStats(records, today)
-  if (!weeks.length) return <Card><Title>Nothing to show yet</Title><Muted>Log your first prayer and your patterns will appear here.</Muted></Card>
+  if (!weeks.length) return <Card><Title>Nothing to show yet</Title><Muted>Mark your first prayer and your progress will show here.</Muted></Card>
 
   return (
     <>
       <Card>
-        <View><Title>Consistency over time</Title><Muted>Prayers offered each week</Muted></View>
+        <View><Title>Prayers each week</Title><Muted>Percentage prayed</Muted></View>
         <Chart area max={100} points={weeks.map((w) => ({ label: formatShort(w.to), value: w.percent, text: `${w.percent}%` }))} />
       </Card>
       <Card>
-        <View><Title>Tahajjud frequency</Title><Muted>Nights prayed each week</Muted></View>
+        <View><Title>Tahajjud each week</Title><Muted>Nights you prayed Tahajjud</Muted></View>
         <Chart max={7} points={weeks.map((w) => ({ label: formatShort(w.to), value: w.nights, text: `${w.nights} ${w.nights === 1 ? 'night' : 'nights'}` }))} />
       </Card>
       <Card>

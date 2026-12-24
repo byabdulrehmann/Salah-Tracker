@@ -1,15 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
-import { Geist, Geist_Mono, Lora } from 'next/font/google'
+import { Geist, Lora } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
-const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
 const lora = Lora({ subsets: ['latin'], variable: '--font-serif' })
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Siraj — Salah & Tahajjud',
-  description: 'A quiet, private rhythm for your daily salah and Tahajjud.',
+  title: 'Siraj | Salah tracker',
+  description: 'Track your five daily prayers and Tahajjud, with prayer times for your location.',
   icons: {
     icon: [
       {
@@ -41,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className={`${geist.variable} ${geistMono.variable} ${lora.variable} antialiased`}>
+      <body className={`${geist.variable} ${lora.variable} antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

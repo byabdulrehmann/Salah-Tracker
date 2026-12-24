@@ -19,7 +19,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-background px-5 py-8 text-foreground">
-      <section className="glass-panel w-full max-w-lg p-7 sm:p-12">
+      <section className="panel w-full max-w-lg p-7 sm:p-12">
         <h1 className="font-serif text-4xl">Reset your password</h1>
         <p className="mt-3 text-sm text-muted-foreground">We will email you a link to choose a new one.</p>
         <form onSubmit={submit} className="mt-9 flex flex-col gap-5">

@@ -35,28 +35,33 @@ function Chart({ points, max, area }: { points: Point[]; max: number; area?: boo
 
 export default function InsightsView({ records, today }: { records: Records; today: string }) {
   const weeks = weeklyStats(records, today)
-  if (!weeks.length) return <section className="glass-panel py-16 text-center"><h2 className="font-serif text-2xl">Nothing to show yet</h2><p className="mt-2 text-sm text-muted-foreground">Log your first prayer and your patterns will appear here.</p></section>
+  if (!weeks.length) return <section className="panel py-16 text-center"><h2 className="font-serif text-2xl">Nothing to show yet</h2><p className="mt-2 text-sm text-muted-foreground">Mark your first prayer and your progress will show here.</p></section>
 
   return (
-    <div className="grid gap-5 xl:grid-cols-2">
-      <section className="glass-panel">
-        <h2 className="font-serif text-2xl">Consistency over time</h2>
-        <p className="mb-5 mt-1 text-sm text-muted-foreground">Prayers offered each week</p>
+    <div className="flex flex-col gap-5">
+      <section className="panel">
+        <h2 className="font-serif text-2xl">Prayers each week</h2>
+        <p className="mb-5 mt-1 text-sm text-muted-foreground">Percentage prayed</p>
         <Chart area max={100} points={weeks.map((w) => ({ label: formatShort(w.to), value: w.percent, text: `${w.percent}%` }))} />
       </section>
-      <section className="glass-panel">
-        <h2 className="font-serif text-2xl">Tahajjud frequency</h2>
-        <p className="mb-5 mt-1 text-sm text-muted-foreground">Nights prayed each week</p>
+      <section className="panel">
+        <h2 className="font-serif text-2xl">Tahajjud each week</h2>
+        <p className="mb-5 mt-1 text-sm text-muted-foreground">Nights you prayed Tahajjud</p>
         <Chart max={7} points={weeks.map((w) => ({ label: formatShort(w.to), value: w.nights, text: `${w.nights} ${w.nights === 1 ? 'night' : 'nights'}` }))} />
       </section>
-      <section className="glass-panel overflow-x-auto xl:col-span-2">
-        <h2 className="mb-4 font-serif text-2xl">Each prayer, last 30 days</h2>
-        <table className="w-full min-w-96 text-left text-sm tabular-nums">
-          <thead className="text-xs text-muted-foreground"><tr>{['Prayer', 'On time', 'Late', 'Missed', 'Not logged'].map((title) => <th key={title} className="pb-3 font-normal">{title}</th>)}</tr></thead>
-          <tbody>{prayerBreakdown(records, today).map((row) =>
-            <tr key={row.key} className="border-t border-white/8"><th className="py-3 font-serif text-base font-normal">{row.name}</th><td>{row.on_time}</td><td>{row.late}</td><td>{row.missed}</td><td className="text-muted-foreground">{row.pending}</td></tr>)}</tbody>
-        </table>
-      </section>
     </div>
+  )
+}
+
+export function PrayerTable({ records, today }: { records: Records; today: string }) {
+  return (
+    <section className="panel overflow-x-auto">
+      <h2 className="mb-4 font-serif text-2xl">Each prayer, last 30 days</h2>
+      <table className="w-full min-w-96 text-left text-sm tabular-nums">
+        <thead className="text-xs text-muted-foreground"><tr>{['Prayer', 'On time', 'Late', 'Missed', 'Not logged'].map((title) => <th key={title} className="pb-3 font-normal">{title}</th>)}</tr></thead>
+        <tbody>{prayerBreakdown(records, today).map((row) =>
+          <tr key={row.key} className="border-t border-white/8"><th className="py-3 font-serif text-base font-normal">{row.name}</th><td>{row.on_time}</td><td>{row.late}</td><td>{row.missed}</td><td className="text-muted-foreground">{row.pending}</td></tr>)}</tbody>
+      </table>
+    </section>
   )
 }
