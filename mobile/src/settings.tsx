@@ -4,7 +4,7 @@ import { METHODS, validCoords, type Prefs } from '../../lib/salah'
 import { db } from './db'
 import { locate } from './locate'
 import { allowReminders } from './reminders'
-import { Button, Card, colors, Field, Muted, Option, Text, Title } from './ui'
+import { Button, Card, colors, Field, Muted, Notice, Option, Text, Title } from './ui'
 
 type Props = { email: string; name: string; prefs: Prefs; onPrefs: (prefs: Prefs) => void }
 
@@ -66,7 +66,7 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
       <Card>
         <View style={styles.between}>
           <View style={styles.fill}><Title>Prayer reminders</Title><Muted>{located ? 'A notification at each prayer time.' : 'Set your location first.'}</Muted></View>
-          <Switch accessibilityLabel="Prayer reminders" disabled={!located} value={prefs.reminders} onValueChange={toggleReminders} trackColor={{ true: colors.mint, false: colors.cell }} thumbColor="#fff" />
+          <Switch accessibilityLabel="Prayer reminders" disabled={!located} value={prefs.reminders} onValueChange={toggleReminders} trackColor={{ true: colors.mint, false: colors.cell }} thumbColor={colors.text} />
         </View>
       </Card>
 
@@ -83,7 +83,7 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
             <Button plain label="Save location" onPress={() => saveCoords(parseFloat(lat), parseFloat(lng))} />
           </>
         ) : <Text accessibilityRole="button" onPress={() => setManual(true)} style={styles.link}>Enter location yourself</Text>}
-        {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
+        {message ? <Notice>{message}</Notice> : null}
       </Card>
 
       <Card>
@@ -105,7 +105,7 @@ export default function Settings({ email, name, prefs, onPrefs }: Props) {
         <Field label="Name" value={newName} onChangeText={setNewName} maxLength={60} />
         <Button plain label="Save name" onPress={saveName} />
         <Button plain label="Sign out" onPress={signOut} />
-        {accountMessage ? <Text accessibilityLiveRegion="polite" style={styles.message}>{accountMessage}</Text> : null}
+        {accountMessage ? <Notice>{accountMessage}</Notice> : null}
         {confirming ? (
           <View style={styles.confirm}>
             <Text style={styles.danger}>This permanently deletes your account and every prayer you have logged. It cannot be undone.</Text>
@@ -122,7 +122,6 @@ const styles = StyleSheet.create({
   between: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   fill: { flex: 1 },
   link: { color: colors.mint, paddingVertical: 10 },
-  message: { color: colors.mint, lineHeight: 21 },
   confirm: { gap: 12, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 16 },
   danger: { color: colors.red, lineHeight: 21 },
   delete: { paddingVertical: 12 },

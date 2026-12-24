@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import Feather from '@expo/vector-icons/Feather'
 import { Lora_400Regular } from '@expo-google-fonts/lora/400Regular'
+import { Geist_400Regular } from '@expo-google-fonts/geist/400Regular'
+import { Geist_600SemiBold } from '@expo-google-fonts/geist/600SemiBold'
 import type { Session } from '@supabase/supabase-js'
 import { useFonts } from 'expo-font'
 import { StatusBar } from 'expo-status-bar'
@@ -25,7 +27,7 @@ const TABS = [
 ] as const
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({ Lora: Lora_400Regular })
+  const [fontsLoaded, fontError] = useFonts({ Lora: Lora_400Regular, Geist: Geist_400Regular, GeistSemiBold: Geist_600SemiBold })
   const [session, setSession] = useState<Session | null | undefined>(undefined)
 
   useEffect(() => {
@@ -47,7 +49,7 @@ function Splash() {
   return (
     <View style={styles.splash}>
       <View style={styles.mark}><Feather name="moon" size={44} color={colors.mint} /></View>
-      <Text style={styles.word}>SIRAJ</Text>
+      <Title style={styles.word}>Siraj</Title>
     </View>
   )
 }
@@ -123,7 +125,7 @@ const styles = StyleSheet.create({
   app: { flex: 1, backgroundColor: colors.background },
   splash: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
   mark: { width: 104, height: 104, borderRadius: 52, backgroundColor: colors.cell, alignItems: 'center', justifyContent: 'center' },
-  word: { fontSize: 28, letterSpacing: 8 },
+  word: { fontSize: 34 },
   page: { gap: 14, paddingHorizontal: 16, paddingBottom: 28, width: '100%', maxWidth: 640, alignSelf: 'center' },
   greeting: { fontSize: 30, lineHeight: 38, marginBottom: 4 },
   error: { color: colors.red },

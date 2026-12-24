@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Switch, View } from 'react-native'
 import { addDays, dayKey, formatDay, formatTime, monthStats, offeredCount, PRAYERS, prayerTimes, STATUS_LABEL, streak, timeUntil, toDate, upcomingPrayers, weekOf, type PrayerKey, type Prefs, type Records, type Status } from '../../lib/salah'
 import type { RecordsApi } from '../../lib/use-records'
 import { locate } from './locate'
-import { Button, Card, colors, IconButton, Muted, STATUS_STYLE, Text, Title } from './ui'
+import { Button, Card, colors, IconButton, Muted, semibold, STATUS_STYLE, Text, Title } from './ui'
 
 const CHOICES = ['on_time', 'late', 'missed'] as const
 const STATUS_TEXT = { on_time: colors.onMint, late: colors.text, missed: colors.red, pending: colors.mint }
@@ -92,7 +92,7 @@ export default function Today({ records, api, prefs, onPrefs, now, day, onDay, o
         })}
         <View style={[styles.prayer, styles.between, styles.prayerRow]}>
           <View style={styles.fill}><Text style={styles.name}>Tahajjud</Text><Muted>Optional night prayer</Muted></View>
-          <Switch accessibilityLabel="Tahajjud" value={Boolean(records.tahajjud[day])} onValueChange={(done) => api.setTahajjud(day, done)} trackColor={{ true: colors.mint, false: colors.cell }} thumbColor="#fff" />
+          <Switch accessibilityLabel="Tahajjud" value={Boolean(records.tahajjud[day])} onValueChange={(done) => api.setTahajjud(day, done)} trackColor={{ true: colors.mint, false: colors.cell }} thumbColor={colors.text} />
         </View>
       </Card>
 
@@ -143,14 +143,14 @@ const styles = StyleSheet.create({
   time: { fontVariant: ['tabular-nums'] },
   mark: { minWidth: 112, minHeight: 46, paddingHorizontal: 14, flexDirection: 'row', gap: 6, borderRadius: 13, borderCurve: 'continuous', borderWidth: 1, borderColor: colors.late, alignItems: 'center', justifyContent: 'center' },
   marked: { borderColor: 'transparent' },
-  markText: { fontWeight: '600' },
+  markText: semibold,
   pressed: { opacity: 0.6 },
   more: { width: 44, height: 46, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
   choice: { flex: 1, minHeight: 46, borderRadius: 11, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   choiceText: { fontSize: 14, color: colors.muted },
   stats: { flexDirection: 'row' },
   stat: { flex: 1, alignItems: 'center', gap: 2 },
-  figure: { fontSize: 24, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  figure: { ...semibold, fontSize: 24, fontVariant: ['tabular-nums'] },
   week: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   weekName: { width: 62 },
   weekday: { flex: 1, textAlign: 'center' },
