@@ -1,6 +1,6 @@
 # Siraj: Salah Tracker
 
-A website and mobile app for keeping track of the five daily prayers and Tahajjud.
+A mobile app for keeping track of the five daily prayers and Tahajjud, and the website that introduces it.
 
 **Live:** https://siraj-salah.vercel.app
 
@@ -11,16 +11,15 @@ A website and mobile app for keeping track of the five daily prayers and Tahajju
 - Prayer-time reminders in the mobile app
 - Tahajjud tracking alongside the daily prayers
 - Streaks, a week grid, a month-by-month history, and weekly insights
-- One account for both: what you log on the phone appears on the website
-- Email sign-up, login, password reset and account deletion with Supabase Auth
+- Email sign-up, sign-in, password reset and account deletion, all in the app. The website has no sign-in
 
 ## Tech stack
 
 | Layer | Technology |
 |---|---|
 | Framework | Next.js (App Router), React, TypeScript |
-| UI | Tailwind CSS, shadcn/ui, Base UI, Lucide icons |
-| Backend | Supabase (Postgres, Auth) via `@supabase/ssr` |
+| UI | Tailwind CSS, Lucide icons |
+| Backend | Supabase (Postgres, Auth) |
 | Mobile | Expo, React Native (iOS and Android) |
 | Prayer times | `adhan` |
 | Hosting | Vercel, with a monthly cron job |
@@ -39,11 +38,11 @@ A website and mobile app for keeping track of the five daily prayers and Tahajju
 ## Project structure
 
 ```
-app/                 pages, auth routes and API routes (monthly archive cron)
-components/          UI components
-lib/salah.ts         dates, prayer times and statistics, shared by both apps
-lib/use-records.ts   loading and saving, shared by both apps
-lib/supabase/        browser, server and middleware Supabase clients
+app/                 features page, the two pages opened from emails, monthly archive cron
+components/          website components
+lib/theme.ts         colours, shared by the website and the app
+lib/salah.ts         dates, prayer times and statistics
+lib/use-records.ts   loading and saving
 mobile/              Expo app
 supabase/            database schema, RLS policies and functions
 ```
@@ -63,8 +62,8 @@ CRON_SECRET=...
 SUPABASE_SERVICE_ROLE_KEY=...   # server only, used by the monthly archive
 ```
 
-Run `supabase/schema.sql`, then `supabase/functions.sql`, in the Supabase SQL editor. For password reset, add
-`https://<your-site>/auth/callback**` to the redirect URLs in Supabase Auth. Then:
+Run `supabase/schema.sql`, then `supabase/functions.sql`, in the Supabase SQL editor. For the emailed links, add
+`https://<your-site>/**` to the redirect URLs in Supabase Auth. Then:
 
 ```bash
 pnpm dev
