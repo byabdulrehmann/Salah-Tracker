@@ -3,6 +3,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // The website used to have sign in and a dashboard. Those now live only in the app.
+  async redirects() {
+    return ['/dashboard/:path*', '/auth/:page(login|sign-up|sign-up-success|signed-out|forgot-password|update-password|callback)']
+      .map((source) => ({ source, destination: '/', permanent: false }))
+  },
   async headers() {
     return [{
       source: '/(.*)',
