@@ -5,4 +5,4 @@ export async function proxy(request: NextRequest) {
   return updateSession(request)
 }
 
-export const config = { matcher: ['/dashboard/:path*', '/auth/login'] }
+export const config = { matcher: ['/', '/dashboard/:path*', '/auth/login'] }

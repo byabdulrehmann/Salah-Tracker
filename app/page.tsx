@@ -8,5 +8,5 @@ export default async function HomePage() {
 
   if (!user) redirect('/auth/login')
 
-  return <DashboardView />
+  return <DashboardView userId={user.id} email={user.email ?? ''} displayName={String(user.user_metadata.display_name ?? '')} />
 }
