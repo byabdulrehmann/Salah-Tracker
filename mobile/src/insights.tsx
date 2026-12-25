@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import Svg, { Polygon, Polyline } from 'react-native-svg'
-import { formatShort, prayerBreakdown, weeklyStats, type Records } from '../../lib/salah'
+import { formatShort, prayerBreakdown, weeklyStats, type Records } from '../lib/salah'
 import { Card, colors, Muted, Text, Title } from './ui'
 
 type Point = { label: string; value: number; text: string }

@@ -1,8 +1,8 @@
 import Feather from '@expo/vector-icons/Feather'
 import { useState } from 'react'
 import { Pressable, StyleSheet, Switch, View } from 'react-native'
-import { addDays, dayKey, formatDay, formatTime, monthStats, offeredCount, PRAYERS, prayerTimes, STATUS_LABEL, streak, timeUntil, toDate, upcomingPrayers, weekOf, type PrayerKey, type Prefs, type Records, type Status } from '../../lib/salah'
-import type { RecordsApi } from '../../lib/use-records'
+import { addDays, dayKey, formatDay, formatTime, monthStats, offeredCount, PRAYERS, prayerTimes, STATUS_LABEL, streak, timeUntil, toDate, upcomingPrayers, weekOf, type PrayerKey, type Prefs, type Records, type Status } from '../lib/salah'
+import type { RecordsApi } from '../lib/use-records'
 import { locate } from './locate'
 import { Button, Card, colors, IconButton, Muted, semibold, STATUS_STYLE, Text, Title } from './ui'
 

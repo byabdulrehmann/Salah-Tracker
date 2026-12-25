@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { StyleSheet, Switch, View } from 'react-native'
-import { METHODS, validCoords, type Prefs } from '../../lib/salah'
+import { METHODS, validCoords, type Prefs } from '../lib/salah'
 import { db } from './db'
 import { locate } from './locate'
 import { allowReminders } from './reminders'
