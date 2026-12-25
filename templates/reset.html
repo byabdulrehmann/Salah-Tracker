@@ -1,0 +1,13 @@
+{% extends "message.html" %}
+{% set title = "Choose a new password" %}
+{% block head %}{{ super() }}<meta name="referrer" content="no-referrer"><script src="/reset.js" defer></script>{% endblock %}
+{% block content %}
+<p id="text" role="status">Checking your link…</p>
+<form id="reset" class="form" novalidate hidden data-url="{{ supabase_url }}" data-key="{{ supabase_key }}">
+<label for="password">New password</label>
+<div class="field"><input id="password" type="password" autocomplete="new-password" placeholder="At least 6 characters" aria-describedby="error"><button type="button" id="show" aria-label="Show password">Show</button></div>
+<p id="error" class="error" role="alert"></p>
+<button class="button" id="save">Save password</button>
+</form>
+<noscript><p>Turn on JavaScript in your browser to choose a new password.</p></noscript>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "message.html" %}
+{% set title = "Your email is confirmed" %}
+{% block head %}{{ super() }}<meta name="referrer" content="no-referrer"><script src="/confirmed.js" defer></script>{% endblock %}
+{% block content %}<p id="text">Open the Siraj app on your phone and sign in.</p>{% endblock %}

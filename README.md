@@ -2,7 +2,7 @@
 
 A mobile app for keeping track of the five daily prayers and Tahajjud, and the website that introduces it.
 
-**Live:** https://siraj-salah.vercel.app
+**Website:** https://siraj-salah.vercel.app
 
 ## Features
 
@@ -17,11 +17,10 @@ A mobile app for keeping track of the five daily prayers and Tahajjud, and the w
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js (App Router), React, TypeScript |
-| UI | Tailwind CSS, Lucide icons |
+| Website and server | Python, Flask, Jinja templates, with plain CSS and a little JavaScript for motion |
+| App | Expo, React Native, TypeScript (iOS and Android) |
 | Backend | Supabase (Postgres, Auth) |
-| Mobile | Expo, React Native (iOS and Android) |
-| Prayer times | `adhan` |
+| Prayer times | `adhan`, on the phone |
 | Hosting | Vercel, with a monthly cron job |
 
 ## Data and security
@@ -31,45 +30,38 @@ A mobile app for keeping track of the five daily prayers and Tahajjud, and the w
 - Row Level Security on every table: each user can only read and write their own rows
 - Two functions in [`supabase/functions.sql`](supabase/functions.sql): the monthly archive (service role only) and
   account deletion (a user can only delete themselves)
+- The waiting list in [`supabase/waitlist.sql`](supabase/waitlist.sql) can only be reached by the website's server
 - Your location is stored only on your device
-- Server-side input validation on the API routes; the cron endpoint is protected by a bearer secret
-- Security headers configured in `next.config.mjs`
+- The waiting list form is validated on the server; the cron endpoint is protected by a bearer secret
+- Security headers, including a content security policy, are set in `app.py`
 
 ## Project structure
 
 ```
-app/                 features page, the two pages opened from emails, monthly archive cron
-components/          website components
-lib/theme.ts         colours, shared by the website and the app
-lib/salah.ts         dates, prayer times and statistics
-lib/use-records.ts   loading and saving
+app.py               website routes, waiting list, monthly archive
+content.py           the website's words, and the geometry of its drawings
+templates/           pages
+public/              styles, motion, fonts and pictures
+tests/               website tests
 mobile/              Expo app
-supabase/            database schema, RLS policies and functions
+mobile/theme.json    colours, shared by the app and the website
+supabase/            database schema, access rules and functions
 ```
 
 ## Getting started
 
-```bash
-pnpm install
-```
-
-Create `.env.local` with your Supabase project settings:
-
-```
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-CRON_SECRET=...
-SUPABASE_SERVICE_ROLE_KEY=...   # server only, used by the monthly archive
-```
-
-Run `supabase/schema.sql`, then `supabase/functions.sql`, in the Supabase SQL editor. For the emailed links, add
-`https://<your-site>/**` to the redirect URLs in Supabase Auth. Then:
+Run `schema.sql`, `functions.sql` and `waitlist.sql` from `supabase/` in the Supabase SQL editor. For the emailed links,
+add `https://<your-site>/**` to the redirect URLs in Supabase Auth. Then, with Python 3.13:
 
 ```bash
-pnpm dev
+python -m venv .venv
+.venv/Scripts/activate        # on macOS and Linux: source .venv/bin/activate
+pip install -r requirements.txt
+flask run --debug
 ```
 
-Run the tests with `pnpm test` (Node 22.18 or later).
+The features page works without any settings. The waiting list and password reset need the variables in `.env.example`.
+Run the tests with `python -m unittest discover tests`.
 
 ### Mobile app
 
