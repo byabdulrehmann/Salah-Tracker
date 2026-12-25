@@ -1,7 +1,7 @@
 import Feather from '@expo/vector-icons/Feather'
 import { useState } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import { addMonths, formatDay, formatMonth, monthGrid, monthStats, offeredCount, type Records } from '../../lib/salah'
+import { addMonths, formatDay, formatMonth, monthGrid, monthStats, offeredCount, type Records } from '../lib/salah'
 import { Card, colors, IconButton, Muted, Text, Title } from './ui'
 
 export default function History({ records, today, onDay }: { records: Records; today: string; onDay: (day: string) => void }) {

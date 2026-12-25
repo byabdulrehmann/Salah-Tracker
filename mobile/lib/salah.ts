@@ -1,4 +1,4 @@
-// Pure logic shared by the website and the mobile app. Dates are local calendar days, 'YYYY-MM-DD'.
+// Pure logic. Dates are local calendar days, 'YYYY-MM-DD'.
 import { CalculationMethod, Coordinates, HighLatitudeRule, Madhab, PrayerTimes } from 'adhan'
 
 export const PRAYERS = [

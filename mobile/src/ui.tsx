@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Pressable, StyleSheet, Text as NativeText, TextInput, View, type PressableProps, type TextInputProps, type TextProps, type ViewProps } from 'react-native'
-import { colors } from '../../lib/theme'
+import colors from '../theme.json'
 
 export { colors }
 export const semibold = { fontFamily: 'GeistSemiBold' }

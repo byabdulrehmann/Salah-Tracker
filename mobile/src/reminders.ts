@@ -1,6 +1,6 @@
 import * as Notifications from 'expo-notifications'
 import { Platform } from 'react-native'
-import { dayKey, upcomingPrayers, type Prefs } from '../../lib/salah'
+import { dayKey, upcomingPrayers, type Prefs } from '../lib/salah'
 
 const CHANNEL = 'prayers'
 
