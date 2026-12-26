@@ -4,6 +4,8 @@ A mobile app for keeping track of the five daily prayers and Tahajjud, and the w
 
 **Website:** https://siraj-salah.vercel.app
 
+![The Siraj homepage beside a phone showing the prayers for today](docs/website.webp)
+
 ## Features
 
 - Daily check-in for Fajr, Dhuhr, Asr, Maghrib and Isha, marked on time, late or missed, for today or any past day
