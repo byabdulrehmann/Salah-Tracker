@@ -9,12 +9,14 @@ const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
   entry.target.classList.add('in')
   seen.unobserve(entry.target)
 }), { rootMargin: '0px 0px -12% 0px' })
-if (!still.matches) $$('.day h2, .duo, .features > h2, .features dl > div, .methods h2, .questions, .waitlist-grid > div').forEach((element) => {
+if (!still.matches) $$('.features h2, .tiles li, .methods h2, .questions, .waitlist-grid > div').forEach((element) => {
   if (element.getBoundingClientRect().top < innerHeight) return
   element.classList.add('rise')
   seen.observe(element)
 })
 seen.observe($('.footer'))
+seen.observe($('.hanging'))
+seen.observe($('.tile-streak h3'))
 
 // The phone in the header turns as you scroll: 33 pictures, 2 degrees apart.
 const FRAMES = 33, START = 6
@@ -46,6 +48,7 @@ function draw() {
   let step = 0
   steps.forEach((element, i) => { if (element.getBoundingClientRect().top < middle) step = i })
   screens.forEach((screen, i) => screen.classList.toggle('on', i === step))
+  steps.forEach((element, i) => element.classList.toggle('away', i !== step))
 
   let current = -1
   targets.forEach((target, i) => { if (target.getBoundingClientRect().top < middle) current = i })
@@ -71,6 +74,7 @@ let playing
 function choose(button) {
   prayers.forEach((other) => other.setAttribute('aria-pressed', other === button))
   sun.style.transform = `translate(${button.dataset.x}px, ${button.dataset.y}px)`
+  $('.day').dataset.now = button.querySelector('b').textContent.toLowerCase()
   $('#notice-name').textContent = button.querySelector('b').textContent
   $('#notice-text').textContent = button.dataset.text
 }

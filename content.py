@@ -3,13 +3,13 @@
 from math import cos, pi, sin
 
 STEPS = [
-    ("prayers", "Mark a prayer in one tap", "Tap once when you have prayed. Prayed late, or missed one? You can record that too, for today or any day before.",
+    ("prayers", "Mark a prayer in one tap", "Late or missed? Mark that too.",
      "Today’s five prayers in the app. Fajr and Dhuhr are marked on time, and Asr is open with the choices On time, Late and Missed."),
-    ("methods", "Times that match your mosque", "Siraj works out prayer times on your phone. Pick the calculation method your mosque follows, and the earlier or later Asr.",
+    ("methods", "Times that match your mosque", "Choose the method it follows.",
      "The calculation method list in the app, with Muslim World League chosen."),
-    ("week", "Your week, prayer by prayer", "Bright squares are on time and darker ones are late, so you can see which prayer needs more care.",
+    ("week", "Your week, prayer by prayer", "Bright is on time. Darker is late.",
      "A week grid in the app, with a row for each prayer and a column for each day, above the streak and this month’s percentage."),
-    ("month", "Look back over any month", "A fuller bar means more prayers that day, and a moon marks Tahajjud. Tap a day to see it or correct it.",
+    ("month", "Look back over any month", "Tap a day to fix it.",
      "A month calendar in the app, with a bar under each day showing how many prayers were prayed."),
 ]
 
@@ -22,16 +22,8 @@ DAY = [
     ("Isha", "6:28 PM", 18.47, "Close the day with prayer."),
 ]
 
-FEATURES = [
-    ("A countdown to the next prayer", "Open the app and the first thing you see is which prayer is next, and how long you have."),
-    ("Reminders you control", "One switch turns on a notification at each prayer time. Turn it off just as easily."),
-    ("Your streak", "See how many days in a row you have prayed all five."),
-    ("Tahajjud", "Mark the nights you prayed, and see them beside your daily prayers."),
-    ("Weekly progress", "A simple chart shows the share of prayers you kept each week."),
-    ("Fix any past day", "Forgot to log yesterday? Go back and fill it in."),
-    ("Both Asr times", "Choose the earlier time, or the later Hanafi time."),
-    ("Your account, your choice", "Delete your account and everything in it from the app, at any time."),
-]
+# The sample week in the features: a row for each prayer, where 2 is on time, 1 is late and 0 is still to come.
+WEEK = ["1222200", "2222200", "2222000", "2222000", "2222000"]
 
 METHODS = [
     "Muslim World League", "University of Islamic Sciences, Karachi", "Umm al-Qura, Makkah", "Egyptian General Authority",
@@ -39,10 +31,10 @@ METHODS = [
 ]
 
 QUESTIONS = [
-    ("When can I download Siraj?", "It is not in the App Store or Google Play yet. Join the waiting list and we will email you when it is."),
-    ("Who can see my prayers?", "Only you. Your record is private to your account."),
-    ("Do you store my location?", "No. Your location stays on your phone, where the prayer times are worked out."),
-    ("What will you do with my email?", "Tell you when Siraj is ready for your phone. Nothing else."),
+    ("When can I download Siraj?", "Soon. Join the waiting list and we will email you."),
+    ("Who can see my prayers?", "Only you. You can delete everything from the app at any time."),
+    ("Do you store my location?", "No. Your location stays on your phone."),
+    ("What will you do with my email?", "Tell you when Siraj is ready. Nothing else."),
 ]
 
 
@@ -65,6 +57,9 @@ ORBIT = {
 
 # The sun's path across the day, 1000 wide. Fajr and Isha sit below the horizon at y = 260.
 SKY = [(name, time, text, round(60 + (hour - 4.5) / 15 * 880), round(260 - 200 * sin(pi * (hour - 7) / 10.1))) for name, time, hour, text in DAY]
+
+# Stars over the night prayers, scattered evenly by a fixed pattern: x, y and size.
+STARS = [(round(i * 0.7549 % 1 * 1440), round(i * 0.5698 % 1 * 440), round(0.6 + i * 7 % 5 * 0.25, 2)) for i in range(1, 110)]
 
 # Footer arches: x of each arch, and how far its lamp hangs.
 ARCHES = [(i * 160, 150 + 34 * abs(4 - i)) for i in range(9)]
