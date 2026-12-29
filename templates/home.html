@@ -3,6 +3,8 @@
 {% macro phone(screen, alt) %}
 <div class="phone"><img class="phone-frame" src="/img/frame.webp" alt="" width="880" height="1828" loading="lazy" decoding="async"><img class="phone-screen" src="/img/screen-{{ screen }}.webp" alt="{{ alt }}" width="880" height="1912" loading="lazy" decoding="async"></div>
 {% endmacro %}
+{% macro niche() %}<svg class="niche" viewBox="0 0 480 760" aria-hidden="true"><path class="niche-back" d="M0 760V300C0 160 130 100 240 0C350 100 480 160 480 300V760Z"/><path class="niche-line" d="M18 760V304C18 176 140 114 240 26C340 114 462 176 462 304V760"/></svg>{% endmacro %}
+{% macro lantern() %}<circle class="lantern-line" cy="4" r="4"/><path class="lantern-metal" d="M0 8C2 17 16 20 19 31H-19C-16 20 -2 17 0 8ZM-21 31H21V36H-21ZM-17 98H17L10 108H-10ZM0 108L4 117L0 127L-4 117Z"/><path class="lantern-glass" d="M-20 36C-35 53 -35 79 -17 98H17C35 79 35 53 20 36Z"/><path class="lantern-lit" d="M-20 36C-35 53 -35 79 -17 98H17C35 79 35 53 20 36Z"/><path class="lantern-line" d="M-8 36C-15 55 -15 80 -6 98M8 36C15 55 15 80 6 98M-31 67H31"/>{% endmacro %}
 {% block title %}Siraj | Salah tracker app for iPhone and Android{% endblock %}
 {% block head %}
 <meta name="description" content="Prayer times, reminders and your progress in one simple app. Join the waiting list for iPhone and Android.">
@@ -43,45 +45,55 @@
 <section id="tour" class="tour wrap" aria-label="Tour of the app">
 <div class="tour-steps">
 {% for screen, title, text, alt in c.STEPS %}
-<article class="step"><div><h2>{{ title }}</h2><p>{{ text }}</p></div>{{ phone(screen, alt) }}</article>
+<article class="step"><div><h2>{{ title }}</h2><p>{{ text }}</p></div><div class="stand">{{ niche() }}{{ phone(screen, alt) }}</div></article>
 {% endfor %}
 </div>
-<div class="tour-stage" aria-hidden="true"><div class="phone"><img class="phone-frame" src="/img/frame.webp" alt="" width="880" height="1828" loading="lazy" decoding="async">{% for step in c.STEPS %}<img class="phone-screen{% if loop.first %} on{% endif %}" src="/img/screen-{{ step[0] }}.webp" alt="" width="880" height="1912" loading="lazy" decoding="async">{% endfor %}</div></div>
+<div class="tour-stage" aria-hidden="true"><div class="stand">{{ niche() }}<div class="phone"><img class="phone-frame" src="/img/frame.webp" alt="" width="880" height="1828" loading="lazy" decoding="async">{% for step in c.STEPS %}<img class="phone-screen{% if loop.first %} on{% endif %}" src="/img/screen-{{ step[0] }}.webp" alt="" width="880" height="1912" loading="lazy" decoding="async">{% endfor %}</div></div></div>
 </section>
 
-<section id="day" class="day">
+<section id="day" class="day" data-now="fajr">
+<div class="scene">
+<div class="skies" aria-hidden="true">
+{% for name in ("fajr", "dhuhr", "asr", "maghrib", "isha") %}<div class="{{ name }}">{% if name in ("fajr", "isha") %}<svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMin slice">{% for x, y, r in c.STARS %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}"/>{% endfor %}</svg>{% endif %}</div>{% endfor %}
+</div>
 <div class="wrap">
 <h2>A quiet nudge at every prayer</h2>
-<p class="lead">Choose a prayer to see the reminder your phone would show.</p>
-<div class="sky">
-<svg viewBox="0 0 1000 340" aria-hidden="true">
-<clipPath id="above"><rect width="1000" height="260"/></clipPath><clipPath id="below"><rect y="260" width="1000" height="80"/></clipPath>
-<path id="sun-path" class="sun-path" d="{{ c.SKY_PATH }}"/>
-<line x1="0" y1="260" x2="1000" y2="260" class="horizon"/>
-{% for name, time, text, x, y in c.SKY %}<circle class="mark" cx="{{ x }}" cy="{{ y }}" r="6"/>{% endfor %}
-<g class="sky-sun" data-x="{{ c.SKY[0][3] }}" data-y="{{ c.SKY[0][4] }}"><circle class="sun-glow" r="46"/><circle class="sun-dot" r="17"/></g>
+<p class="lead">Tap a prayer.</p>
+</div>
+<svg class="sky" viewBox="0 0 1000 300" aria-hidden="true">
+<defs><radialGradient id="sunlight"><stop offset="0" class="stop-sun"/><stop offset="1" class="stop-clear"/></radialGradient></defs>
+<path class="sun-path" d="{{ c.SKY_PATH }}"/>
+{% for name, time, text, x, y in c.SKY %}<circle class="mark" cx="{{ x }}" cy="{{ y }}" r="4"/>{% endfor %}
+<path class="moon" d="M832 96A44 44 0 1 1 780 44a36 36 0 0 0 52 52z"/>
+<g class="sky-sun"><circle r="130" fill="url(#sunlight)"/><circle class="sun-dot" r="22"/></g>
+</svg>
+<svg class="skyline" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path class="far" d="M0 240V178L70 168V150H130V170L210 160C214 138 250 138 254 160L330 172V146H384V168L470 176H960L1040 164V140H1096V166L1150 158C1156 130 1204 130 1210 158L1290 170V152H1350V172L1440 164V240Z"/>
+<path d="M0 240V212H420V190H520V168H590C590 150 602 138 622 128C642 138 654 150 654 168H660V150H664C664 108 688 78 720 54C752 78 776 108 776 150H780V168H786C786 150 798 138 818 128C838 138 850 150 850 168H920V190H1020V212H1440V240ZM718 56V30H722V56ZM712 26A9 9 0 1 0 726 18A7 7 0 1 1 712 26Z"/>
+{% for x in (540, 900) %}<path d="M{{ x - 9 }} 200V72H{{ x - 13 }}V64H{{ x - 8 }}V44C{{ x - 8 }} 34 {{ x - 3 }} 28 {{ x }} 14C{{ x + 3 }} 28 {{ x + 8 }} 34 {{ x + 8 }} 44V64H{{ x + 13 }}V72H{{ x + 9 }}V200Z"/>{% endfor %}
 </svg>
 </div>
+<div class="wrap land">
 <div class="day-controls" role="group" aria-label="Prayers">
 {% for name, time, text, x, y in c.SKY %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-x="{{ x }}" data-y="{{ y }}" data-text="{{ text }}"><b>{{ name }}</b><span>{{ time }}</span></button>{% endfor %}
 </div>
 <div class="notice" aria-live="polite"><img src="/icon.png" alt="" width="44" height="44"><p><b>Time for <span id="notice-name">{{ c.SKY[0][0] }}</span></b><span id="notice-text">{{ c.SKY[0][2] }}</span></p></div>
-<p class="note">Sample times for Lahore in December.</p>
 </div>
 </section>
 
 <section id="features" class="wrap features">
-<div class="duo"><img src="/img/duo-a.webp" alt="The Progress screen on an iPhone, with a month calendar and a weekly chart." width="832" height="1199" loading="lazy" decoding="async"><img src="/img/duo-b.webp" alt="The Home screen on an iPhone, with the streak and a week grid." width="832" height="1199" loading="lazy" decoding="async"></div>
 <h2>Small things that keep you going</h2>
-<dl>
-{% for title, text in c.FEATURES %}<div><dt>{{ title }}</dt><dd>{{ text }}</dd></div>{% endfor %}
-</dl>
+<ul class="tiles">
+<li class="tile-next"><div class="dial"><svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="96" class="dial-track"/><circle r="96" class="dial-arc" pathLength="100" transform="rotate(-90)"/></svg><p><b>1:37</b>until Asr</p></div><h3>Your next prayer</h3></li>
+<li class="tile-week"><svg viewBox="0 0 398 282" aria-hidden="true">{% for row in c.WEEK %}{% set y = loop.index0 * 58 %}{% for day in row %}<rect class="day-{{ day }}" x="{{ loop.index0 * 58 }}" y="{{ y }}" width="50" height="50" rx="12"/>{% endfor %}{% endfor %}</svg><h3>Your week at a glance</h3></li>
+<li class="tile-streak"><svg viewBox="0 0 700 230" aria-hidden="true">{% for drop in (38, 74, 22, 58, 90, 34, 66, 18, 80, 46) %}<g transform="translate({{ 35 + loop.index0 * 70 }} 0)"><circle class="lamp-glow" cy="{{ drop + 55 }}" r="74" fill="url(#lamp)"/><g class="lamp"><path class="lantern-line" d="M0 0V{{ drop }}"/><g transform="translate(0 {{ drop }}) scale(.8)">{{ lantern() }}</g></g></g>{% endfor %}</svg><h3>Ten days in a row</h3></li>
+<li class="tile-night"><svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{% for x, y, r in c.STARS[:46] %}<circle cx="{{ (x * 0.31) | round(1) }}" cy="{{ (y * 0.68) | round(1) }}" r="{{ r }}"/>{% endfor %}<path class="crescent" d="M284 158A74 74 0 1 1 196 70a60 60 0 0 0 88 88z"/></svg><h3>Tahajjud nights</h3></li>
+</ul>
 </section>
 
 <section class="methods">
-<div class="wrap"><h2>Twelve ways to calculate prayer times</h2></div>
-<ul>{% for name in c.METHODS[::2] %}<li>{{ name }}</li>{% endfor %}</ul>
-<ul>{% for name in c.METHODS[1::2] %}<li>{{ name }}</li>{% endfor %}</ul>
+<h2 class="wrap">Twelve calculation methods</h2>
+<ul>{% for name in c.METHODS %}<li>{{ name }}</li>{% endfor %}</ul>
 </section>
 
 <section id="questions" class="wrap questions">
@@ -90,8 +102,9 @@
 </section>
 
 <section id="waitlist" class="waitlist">
+<svg class="hanging" viewBox="-200 0 400 330" aria-hidden="true"><circle class="lamp-glow" cy="215" r="170" fill="url(#lamp)"/><g class="lamp"><path class="lantern-line" d="M0 0V150"/><g transform="translate(0 146)">{{ lantern() }}</g></g></svg>
 <div class="wrap waitlist-grid">
-<div><h2>Be there on the first day</h2><p class="lead">Leave your email and we will tell you when Siraj is ready for your phone.</p></div>
+<div><h2>Be there on the first day</h2><p class="lead">One email, when Siraj is ready.</p></div>
 <div class="panel">
 <p id="joined" role="status" tabindex="-1" {% if not form.joined %}hidden{% endif %}><b>You are on the list.</b> We will email you when Siraj is ready.</p>
 {% if not form.joined %}
@@ -116,17 +129,17 @@
 <defs><radialGradient id="lamp"><stop offset="0" class="stop-lamp"/><stop offset="1" class="stop-clear"/></radialGradient></defs>
 {% for x, drop in c.ARCHES %}
 <g class="arch" transform="translate({{ x }} 0)">
-<path class="arch-back" d="M14 520V250C14 160 58 110 80 70C102 110 146 160 146 250V520Z"/>
-<path class="arch-line" d="M26 520V254C26 172 64 126 80 96C96 126 134 172 134 254V520"/>
-<g class="lamp"><circle class="lamp-glow" cx="80" cy="{{ drop + 55 }}" r="150" fill="url(#lamp)"/><line x1="80" y1="96" x2="80" y2="{{ drop }}"/>
-<path class="lamp-body" transform="translate(80 {{ drop }}) scale(1.6)" d="M-5 0H5L9 12C24 20 24 44 10 56L13 68H-13L-10 56C-24 44 -24 20 -9 12Z"/><ellipse class="lamp-flame" cx="80" cy="{{ drop + 55 }}" rx="8" ry="17"/></g>
+<path class="arch-back" d="M8 520V250C8 160 56 110 80 66C104 110 152 160 152 250V520Z"/>
+<path class="arch-line" d="M20 520V254C20 172 62 126 80 92C98 126 140 172 140 254V520"/>
+<circle class="lamp-glow" cx="80" cy="{{ drop + 66 }}" r="150" fill="url(#lamp)"/>
+<g class="lamp"><path class="lantern-line" d="M80 92V{{ drop }}"/><g transform="translate(80 {{ drop }})">{{ lantern() }}</g></g>
 </g>
 {% endfor %}
 </svg>
 <div class="footer-bar"><div class="wrap">
 <div>{{ base.brand() }}<p>Siraj means lamp in Arabic.</p></div>
 <nav aria-label="Footer"><a href="#tour">Tour</a><a href="#day">Reminders</a><a href="#features">Features</a><a href="#questions">Questions</a><a href="https://github.com/byabdulrehmann/Salah-Tracker">GitHub</a></nav>
-<p class="note">App pictures use sample data.</p>
+<p class="note">Pictures and prayer times are samples.</p>
 </div></div>
 </footer>
 {% endblock %}
